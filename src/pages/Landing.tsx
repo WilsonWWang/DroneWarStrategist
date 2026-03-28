@@ -193,7 +193,7 @@ export default function Landing() {
             className="flex items-center justify-center gap-3 mb-8"
           >
             <div className="h-px w-12 bg-accent-blue/50" />
-            <span className="tac-label">Open-Source Intelligence Platform</span>
+            <span className="tac-label tac-label--centered">Open-Source Intelligence Platform</span>
             <div className="h-px w-12 bg-accent-blue/50" />
           </motion.div>
 
@@ -201,7 +201,7 @@ export default function Landing() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl sm:text-7xl lg:text-8xl xl:text-[5.25rem] font-bold leading-[1.02] tracking-tight mb-8"
+            className="text-5xl sm:text-7xl lg:text-8xl xl:text-[5.25rem] font-bold leading-[1.08] tracking-tight mb-8"
           >
             <span className="text-gradient">Drone Warfare</span>
             <br />
@@ -212,10 +212,11 @@ export default function Landing() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-xl md:text-2xl text-text-secondary max-w-2xl mx-auto mb-12 leading-relaxed"
+            className="text-xl md:text-2xl text-text-secondary max-w-2xl mx-auto mb-12 leading-[1.75]"
           >
-            Comprehensive analysis of how unmanned systems are reshaping global conflict.
-            From Ukraine's Black Sea campaign to Houthi Red Sea operations.
+            Comprehensive analysis of how unmanned systems are reshaping global conflict—from Ukraine&apos;s Black Sea campaign to Houthi Red Sea operations—
+            grounded in <span className="text-text-primary/90 font-medium">public official reporting</span> and a wide{' '}
+            <span className="text-text-primary/90 font-medium">open-source lens</span> that includes corroborated material from platforms like X and Reddit.
           </motion.p>
 
           <motion.div
@@ -263,7 +264,7 @@ export default function Landing() {
       </section>
 
       {/* ── STATS BAR ─────────────────────────────────────────────── */}
-      <section className="py-16 border-y border-border-subtle relative overflow-hidden">
+      <section className="py-20 md:py-24 border-y border-border-subtle relative overflow-hidden">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine" />
         <div className="relative max-w-6xl mx-auto px-6">
@@ -294,7 +295,7 @@ export default function Landing() {
       </section>
 
       {/* ── COST REVOLUTION ───────────────────────────────────────── */}
-      <section className="py-36 relative overflow-hidden">
+      <section className="py-32 md:py-40 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-50" />
         <div className="absolute right-0 top-0 w-96 h-96 rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,74,74,0.06) 0%, transparent 70%)' }} />
         <div className="absolute left-0 bottom-0 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(16,217,140,0.05) 0%, transparent 70%)' }} />
@@ -303,17 +304,17 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <AnimatedSection direction="right">
               <p className="tac-label mb-4">The Economics of Modern War</p>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-8">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.12] mb-8">
                 <span style={{ color: '#10d98c' }}>$500</span>
                 <span className="text-text-secondary text-2xl md:text-4xl"> vs</span>
                 <br />
                 <span style={{ color: '#f54a4a' }}>$3,000,000</span>
               </h2>
-              <p className="text-xl md:text-2xl text-text-secondary leading-relaxed mb-6">
+              <p className="text-xl md:text-2xl text-text-secondary leading-[1.75] mb-6">
                 An FPV drone costing $500 can destroy a main battle tank worth millions.
                 This cost asymmetry is the defining strategic reality of 21st century warfare.
               </p>
-              <p className="text-lg text-text-secondary leading-relaxed">
+              <p className="text-lg text-text-secondary leading-[1.75]">
                 Defending forces must now spend extraordinary resources intercepting cheap drones,
                 while attackers can sustain operations at a fraction of the cost.
               </p>
@@ -354,19 +355,21 @@ export default function Landing() {
       </section>
 
       {/* ── FEATURED OPERATIONS ───────────────────────────────────── */}
-      <section className="py-28 relative">
+      <section className="py-32 md:py-40 relative">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine opacity-60" />
         <div className="relative max-w-7xl mx-auto px-6">
-          <AnimatedSection className="text-center mb-16">
-            <p className="tac-label mb-3">Combat Record</p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 tracking-tight">Defining Operations</h2>
-            <p className="text-text-secondary text-xl max-w-2xl mx-auto leading-relaxed">
+          <AnimatedSection className="text-center mb-20 md:mb-28">
+            <p className="tac-label tac-label--centered mb-5 md:mb-6">Combat Record</p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
+              Defining Operations
+            </h2>
+            <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-[1.8] px-2">
               The engagements that rewrote the rules of modern warfare.
             </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
             {featuredOps.map((op, i) => {
               const conflictColor = CONFLICT_COLORS[op.conflictId] ?? '#9090b8'
               const outcomeColor = OUTCOME_COLORS[op.outcome] ?? '#9090b8'
@@ -374,13 +377,13 @@ export default function Landing() {
                 <AnimatedSection key={op.id} delay={i * 0.12}>
                   <Link to={`/operations/${op.id}`} className="block h-full group">
                     <div
-                      className="glass-card h-full p-6 hover-glow transition-all"
+                      className="glass-card h-full pt-8 px-7 pb-7 md:px-8 md:pb-8 hover-glow transition-all"
                       style={{ background: `linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)` }}
                     >
                       {/* Color strip top */}
-                      <div className="h-0.5 rounded-full mb-5" style={{ background: `linear-gradient(90deg, ${conflictColor}60, transparent)` }} />
+                      <div className="h-0.5 rounded-full mb-6" style={{ background: `linear-gradient(90deg, ${conflictColor}60, transparent)` }} />
 
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-between mb-5">
                         <span
                           className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full"
                           style={{ background: `${conflictColor}18`, color: conflictColor }}
@@ -390,10 +393,10 @@ export default function Landing() {
                         <span className="text-[10px] text-text-tertiary font-mono">{op.dateStart.slice(0, 7)}</span>
                       </div>
 
-                      <h3 className="text-xl font-bold mb-3 group-hover:text-accent-blue transition-colors leading-snug">{op.name}</h3>
-                      <p className="text-base text-text-secondary mb-6 line-clamp-3 leading-relaxed">{op.description}</p>
+                      <h3 className="text-xl font-bold mb-4 group-hover:text-accent-blue transition-colors leading-snug">{op.name}</h3>
+                      <p className="text-[15px] md:text-base text-zinc-400 mb-7 line-clamp-3 leading-[1.75]">{op.description}</p>
 
-                      <div className="flex items-center justify-between pt-4 border-t border-border-subtle">
+                      <div className="flex items-center justify-between pt-6 border-t border-border-subtle">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2 h-2 rounded-full" style={{ background: outcomeColor }} />
                           <span className="text-xs font-mono text-text-tertiary uppercase">{op.outcome.replace(/_/g, ' ')}</span>
@@ -409,7 +412,7 @@ export default function Landing() {
             })}
           </div>
 
-          <AnimatedSection className="text-center mt-12">
+          <AnimatedSection className="text-center mt-20 md:mt-28">
             <Link
               to="/operations"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border-2 border-border-medium text-text-primary hover:text-accent-blue hover:border-accent-blue/50 hover:bg-accent-blue/08 transition-all text-base font-bold min-h-[48px]"
@@ -421,19 +424,23 @@ export default function Landing() {
       </section>
 
       {/* ── DRONE SHOWCASE ────────────────────────────────────────── */}
-      <section className="py-28 relative overflow-hidden">
+      <section className="py-32 md:py-40 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-40" />
         <div className="relative">
           <div className="max-w-7xl mx-auto px-6">
-            <AnimatedSection className="text-center mb-16">
-              <p className="tac-label mb-3">Systems Database</p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 tracking-tight">Weapons Reshaping the Battlefield</h2>
-              <p className="text-text-secondary text-xl leading-relaxed">From $500 FPV drones to $32M Reapers.</p>
+            <AnimatedSection className="text-center mb-20 md:mb-24">
+              <p className="tac-label tac-label--centered mb-5 md:mb-6">Systems Database</p>
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
+                Weapons Reshaping the Battlefield
+              </h2>
+              <p className="text-text-secondary text-lg md:text-xl leading-[1.8] max-w-2xl mx-auto px-2">
+                From $500 FPV drones to $32M Reapers.
+              </p>
             </AnimatedSection>
           </div>
 
           {/* Horizontal scroll */}
-          <div className="flex gap-4 overflow-x-auto pb-6 px-6 md:px-12 snap-x scrollbar-none" style={{ scrollbarWidth: 'none' }}>
+          <div className="flex gap-5 md:gap-6 overflow-x-auto pb-10 pt-2 px-6 md:px-12 snap-x scrollbar-none" style={{ scrollbarWidth: 'none' }}>
             {featuredDrones.map((drone, i) => {
               const tc = TYPE_COLORS[drone.type] ?? { bg: 'rgba(255,255,255,0.06)', text: '#9090b8' }
               return (
@@ -502,19 +509,21 @@ export default function Landing() {
       </section>
 
       {/* ── STRATEGIC LESSONS ─────────────────────────────────────── */}
-      <section className="py-28 relative">
+      <section className="py-32 md:py-40 relative">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine opacity-50" />
         <div className="relative max-w-7xl mx-auto px-6">
-          <AnimatedSection className="text-center mb-16">
-            <p className="tac-label mb-3">Intelligence Analysis</p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 tracking-tight">Strategic Lessons</h2>
-            <p className="text-text-secondary text-xl max-w-2xl mx-auto leading-relaxed">
+          <AnimatedSection className="text-center mb-20 md:mb-28">
+            <p className="tac-label tac-label--centered mb-5 md:mb-6">Intelligence Analysis</p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
+              Strategic Lessons
+            </h2>
+            <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-[1.8] px-2">
               Critical insights distilled from modern drone warfare.
             </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-9">
             {featuredLessons.map((lesson, i) => {
               const Icon = CATEGORY_ICONS[lesson.category] ?? Shield
               const importanceColor =
@@ -522,8 +531,8 @@ export default function Landing() {
                 lesson.importance === 'high' ? '#f5a623' : '#5a5a80'
               return (
                 <AnimatedSection key={lesson.id} delay={i * 0.08}>
-                  <div className="glass-card p-6 h-full hover-glow transition-all">
-                    <div className="flex items-center gap-3 mb-4">
+                  <div className="glass-card p-7 md:p-8 h-full hover-glow transition-all">
+                    <div className="flex items-center gap-3 mb-5">
                       <div
                         className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                         style={{ background: `${importanceColor}15`, border: `1px solid ${importanceColor}30` }}
@@ -535,15 +544,15 @@ export default function Landing() {
                         <p className="text-[10px] text-text-tertiary capitalize">{lesson.category}</p>
                       </div>
                     </div>
-                    <h3 className="font-bold text-base mb-2 leading-snug">{lesson.title}</h3>
-                    <p className="text-sm text-text-secondary line-clamp-4 leading-relaxed">{lesson.description}</p>
+                    <h3 className="font-bold text-base mb-3 leading-snug text-text-primary">{lesson.title}</h3>
+                    <p className="text-sm text-zinc-400 line-clamp-4 leading-[1.75]">{lesson.description}</p>
                   </div>
                 </AnimatedSection>
               )
             })}
           </div>
 
-          <AnimatedSection className="text-center mt-12">
+          <AnimatedSection className="text-center mt-20 md:mt-28">
             <Link
               to="/analysis"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl border-2 border-border-medium text-text-primary hover:text-accent-blue hover:border-accent-blue/50 hover:bg-accent-blue/08 transition-all text-base font-bold min-h-[48px]"
@@ -556,21 +565,22 @@ export default function Landing() {
       </section>
 
       {/* ── NEWSLETTER CTA ────────────────────────────────────────── */}
-      <section className="py-28 relative overflow-hidden">
+      <section className="py-36 md:py-44 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="absolute inset-0 bg-radial-glow-center" />
-        <div className="relative max-w-2xl mx-auto px-6 text-center">
+        <div className="relative w-full max-w-3xl mx-auto px-6 sm:px-8 text-center">
           <AnimatedSection>
-            <div className="glass-card p-10 md:p-14">
-              <div className="w-12 h-12 rounded-2xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center mx-auto mb-6">
+            <div className="glass-card p-10 md:p-16 w-full">
+              <div className="w-12 h-12 rounded-2xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center mx-auto mb-8">
                 <Target className="w-6 h-6 text-accent-blue" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-5 tracking-tight">Intelligence Brief</h2>
-              <p className="text-text-secondary text-xl mb-8 leading-relaxed">
-                Weekly drone warfare analysis delivered to your inbox.
-                Tactical updates, strategic insights, equipment losses.
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12]">
+                Intelligence Brief
+              </h2>
+              <p className="text-zinc-400 text-lg md:text-xl mb-10 md:mb-12 leading-[1.8] max-w-xl mx-auto">
+                Weekly drone warfare analysis delivered to your inbox. Tactical updates, strategic insights, equipment losses.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
                 <input
                   type="email"
                   placeholder="analyst@defense.org"
@@ -581,7 +591,7 @@ export default function Landing() {
                   Subscribe
                 </button>
               </div>
-              <p className="text-xs text-text-tertiary mt-4">Unclassified · Free · No spam</p>
+              <p className="text-xs text-zinc-500 mt-6 leading-relaxed">Unclassified · Free · No spam</p>
             </div>
           </AnimatedSection>
         </div>

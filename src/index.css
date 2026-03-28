@@ -45,6 +45,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -247,9 +248,16 @@ body {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.22em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: var(--color-accent-blue);
   font-weight: 600;
+}
+
+/* Wide tracking makes centered labels look shifted left; parent should be text-center */
+.tac-label--centered {
+  display: inline-block;
+  padding-left: 0.14em;
 }
 
 /* ─── Primary actions (hero / CTAs) ─────────────── */

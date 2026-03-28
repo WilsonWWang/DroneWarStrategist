@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 export default function Footer() {
   return (
     <footer className="border-t border-border-subtle" style={{ background: 'rgba(8,8,16,0.95)' }}>
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
+      <div className="max-w-7xl mx-auto px-6 py-20 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-14 mb-16 md:mb-20">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
@@ -22,8 +22,8 @@ export default function Footer() {
                 <p className="text-[11px] font-mono tracking-widest text-accent-blue font-semibold uppercase">Strategist</p>
               </div>
             </div>
-            <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
-              Open-source intelligence platform for understanding how unmanned systems are reshaping modern warfare.
+            <p className="text-sm text-zinc-400 leading-[1.75] max-w-sm">
+              Open-source intelligence on drone warfare: public official releases, think-tank and OSINT research, and corroborated signal from open social platforms—including X and Reddit—for a fuller view of each battle.
             </p>
             <div className="mt-4">
               <span className="text-[9px] font-mono uppercase tracking-widest text-text-tertiary border border-border-subtle rounded-full px-3 py-1">
@@ -34,8 +34,8 @@ export default function Footer() {
 
           {/* Platform */}
           <div>
-            <h3 className="tac-label mb-5 opacity-100">Platform</h3>
-            <div className="flex flex-col gap-3">
+            <h3 className="tac-label mb-6 opacity-100">Platform</h3>
+            <div className="flex flex-col gap-3.5">
               <Link to="/map" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Theater Map</Link>
               <Link to="/drones" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Drone Database</Link>
               <Link to="/operations" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Operations Library</Link>
@@ -44,8 +44,8 @@ export default function Footer() {
 
           {/* Analysis */}
           <div>
-            <h3 className="tac-label mb-5 opacity-100">Analysis</h3>
-            <div className="flex flex-col gap-3">
+            <h3 className="tac-label mb-6 opacity-100">Analysis</h3>
+            <div className="flex flex-col gap-3.5">
               <Link to="/analysis" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Cost Analysis</Link>
               <Link to="/analysis" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Strategic Lessons</Link>
               <Link to="/analysis" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Effectiveness Matrix</Link>
@@ -54,8 +54,8 @@ export default function Footer() {
 
           {/* About */}
           <div>
-            <h3 className="tac-label mb-5 opacity-100">About</h3>
-            <div className="flex flex-col gap-3">
+            <h3 className="tac-label mb-6 opacity-100">About</h3>
+            <div className="flex flex-col gap-3.5">
               <Link to="/about" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Methodology</Link>
               <Link to="/about" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Sources & Credits</Link>
               <Link to="/about" className="text-base font-medium text-text-secondary hover:text-accent-blue transition-colors py-0.5">Disclaimer</Link>
@@ -63,13 +63,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border-subtle flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-text-tertiary max-w-lg leading-relaxed">
-            All data sourced from open-source intelligence (OSINT). No classified or controlled information used.
-            For educational and analytical purposes only.
+        <div className="pt-12 md:pt-14 border-t border-border-subtle flex flex-col md:flex-row md:items-start justify-between gap-8">
+          <p className="text-sm text-zinc-500 max-w-2xl leading-[1.75]">
+            Synthesis of OSINT: public official sources, institutional research, and—where cross-checked—open social media (e.g. X, Reddit).
+            No classified or controlled information. For educational and analytical purposes only.
           </p>
-          <div className="flex items-center gap-4 shrink-0">
-            <p className="text-sm text-text-tertiary font-mono">
+          <div className="flex items-center gap-4 shrink-0 md:pt-0.5">
+            <p className="text-sm text-zinc-500 font-mono">
               © {new Date().getFullYear()} DroneWar Strategist
             </p>
           </div>

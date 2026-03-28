@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, Calendar, ChevronRight, Target } from 'lucide-react'
@@ -28,71 +28,101 @@ function formatCost(n: number) {
   return `$${n}`
 }
 
-export default function OperationsPage() {
-  const [activeConflict, setActiveConflict] = useState('all')
+type FilterId = 'all' | string
 
-  const filtered = activeConflict === 'all'
-    ? operations
-    : operations.filter(o => o.conflictId === activeConflict)
+export default function OperationsPage() {
+  const [activeConflict, setActiveConflict] = useState<FilterId>('all')
+
+  const filterChips = useMemo(
+    () => [
+      { id: 'all' as const, label: 'All Conflicts', color: '#4a90f5' },
+      ...conflicts.map(c => ({ id: c.id, label: c.name, color: CONFLICT_COLORS[c.id] ?? '#9090b8' })),
+    ],
+    [],
+  )
+
+  const filtered = useMemo(
+    () => (activeConflict === 'all' ? operations : operations.filter(o => o.conflictId === activeConflict)),
+    [activeConflict],
+  )
 
   return (
-    <div style={{ paddingTop: 80, paddingBottom: 80, paddingLeft: 20, paddingRight: 20 }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        {/* Header */}
-        <AnimatedSection>
-          <div className="text-center mb-14">
-            <p className="tac-label mb-3">Combat Database</p>
-            <h1 className="text-4xl md:text-6xl font-bold mb-5">Operations Library</h1>
-            <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-              {operations.length} documented operations across {conflicts.length} conflicts — with strategic analysis, cost breakdowns, and tactical lessons.
+    <div
+      className="min-h-screen bg-bg-primary"
+      style={{
+        paddingTop: 'calc(64px + 1.75rem)',
+        paddingBottom: '4.5rem',
+        paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+        paddingRight: 'max(1rem, env(safe-area-inset-right))',
+      }}
+    >
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header + filters: flex + explicit text-center so hero never reads as left-aligned */}
+        <AnimatedSection className="w-full">
+          <div
+            className="mb-12 md:mb-16 flex w-full flex-col items-center text-center"
+            style={{ textAlign: 'center' }}
+          >
+            <p className="tac-label tac-label--centered mb-5 md:mb-6">Combat Database</p>
+            <h1 className="w-full max-w-4xl text-center text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight text-text-primary leading-[1.12]">
+              Operations Library
+            </h1>
+            <p className="w-full max-w-2xl text-center text-zinc-300 text-base sm:text-lg leading-[1.8] px-2 text-pretty">
+              {operations.length} documented operations across {conflicts.length} conflicts — with strategic analysis, cost
+              breakdowns, and tactical lessons.
+            </p>
+            <p className="w-full max-w-2xl text-center text-zinc-400 text-sm mt-6 leading-[1.8] px-2 text-pretty">
+              Entries synthesize public official reporting, institutional OSINT, and corroborated open-web discussion (including
+              platforms such as X and Reddit) where it strengthens the record.
             </p>
           </div>
         </AnimatedSection>
 
-        {/* Conflict filters */}
-        <AnimatedSection delay={0.1}>
-          <div className="flex flex-wrap gap-2 justify-center mb-14">
-            <button
-              onClick={() => setActiveConflict('all')}
-              className="px-5 py-2.5 rounded-full text-sm font-medium border transition-all"
-              style={
-                activeConflict === 'all'
-                  ? { background: 'rgba(74,144,245,0.12)', color: '#4a90f5', borderColor: 'rgba(74,144,245,0.3)' }
-                  : { background: 'transparent', color: '#5a5a80', borderColor: 'rgba(255,255,255,0.08)' }
-              }
-            >
-              All Conflicts
-            </button>
-            {conflicts.map(c => {
-              const color = CONFLICT_COLORS[c.id] ?? '#9090b8'
-              const isActive = activeConflict === c.id
+        <AnimatedSection delay={0.08} className="w-full flex justify-center">
+          <div className="mb-12 md:mb-14 flex w-full max-w-5xl flex-wrap justify-center gap-3 sm:gap-3.5">
+            {filterChips.map(chip => {
+              const isActive = activeConflict === chip.id
               return (
                 <button
-                  key={c.id}
-                  onClick={() => setActiveConflict(c.id)}
-                  className="px-5 py-2.5 rounded-full text-sm font-medium border transition-all"
+                  key={chip.id}
+                  type="button"
+                  onClick={() => setActiveConflict(chip.id)}
+                  className={
+                    isActive
+                      ? 'inline-flex items-center justify-center min-h-[48px] px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold text-white border-2 transition-all duration-200 shadow-[0_0_24px_rgba(74,144,245,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary focus-visible:ring-accent-cyan/70 hover:brightness-110'
+                      : 'inline-flex items-center justify-center min-h-[48px] px-5 sm:px-6 py-2.5 rounded-full text-sm font-semibold text-zinc-400 bg-bg-tertiary/70 border-2 border-zinc-600/90 transition-all duration-200 hover:text-white hover:bg-accent-blue/22 hover:border-accent-blue hover:shadow-[0_0_22px_rgba(74,144,245,0.25)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary focus-visible:ring-accent-blue/55'
+                  }
                   style={
                     isActive
-                      ? { background: `${color}18`, color, borderColor: `${color}40` }
-                      : { background: 'transparent', color: '#5a5a80', borderColor: 'rgba(255,255,255,0.08)' }
+                      ? {
+                          background: `${chip.color}e6`,
+                          borderColor: `${chip.color}`,
+                          boxShadow: `0 0 28px ${chip.color}55`,
+                        }
+                      : undefined
                   }
                 >
-                  {c.name}
+                  {chip.label}
                 </button>
               )
             })}
           </div>
         </AnimatedSection>
 
-        <AnimatedSection delay={0.15}>
-          <p className="text-xs font-mono text-text-tertiary uppercase tracking-widest mb-6">
-            {filtered.length} operation{filtered.length !== 1 ? 's' : ''}
-          </p>
+        <AnimatedSection delay={0.12} className="w-full">
+          <div className="w-full border-b border-border-subtle pb-6 mb-10 md:mb-12">
+            <p
+              className="text-xs font-mono text-zinc-400 uppercase tracking-[0.18em] font-medium"
+              style={{ textAlign: 'center' }}
+            >
+              {filtered.length} operation{filtered.length !== 1 ? 's' : ''} shown
+            </p>
+          </div>
         </AnimatedSection>
 
-        {/* Operations grid */}
+        {/* Operations grid — aligned with container edges */}
         <AnimatePresence mode="popLayout">
-          <motion.div layout className="grid md:grid-cols-2 gap-5">
+          <motion.div layout className="grid md:grid-cols-2 gap-7 md:gap-8 lg:gap-11">
             {filtered.map((op, i) => {
               const outcome = OUTCOME_CONFIG[op.outcome]
               const conflictColor = CONFLICT_COLORS[op.conflictId] ?? '#9090b8'
@@ -103,77 +133,86 @@ export default function OperationsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
+                  className="min-w-0"
                 >
-                  <Link to={`/operations/${op.id}`} className="block h-full group">
+                  <Link to={`/operations/${op.id}`} className="block h-full min-h-[320px] group outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-2xl">
                     <div
-                      className="glass-card p-6 h-full hover-glow transition-all"
-                      style={{ borderColor: `${conflictColor}20` }}
+                      className="glass-card h-full flex flex-col pt-8 px-7 pb-7 sm:px-8 sm:pb-8 hover-glow transition-all rounded-2xl border border-white/[0.07]"
+                      style={{ borderTopColor: `${conflictColor}35` }}
                     >
-                      {/* Color strip */}
-                      <div className="h-0.5 rounded-full -mx-6 -mt-6 mb-5" style={{ background: `linear-gradient(90deg, ${conflictColor}60, transparent)` }} />
+                      <div
+                        className="h-1 rounded-full w-full mb-6 shrink-0"
+                        style={{ background: `linear-gradient(90deg, ${conflictColor} 0%, ${conflictColor}55 45%, transparent 100%)` }}
+                      />
 
-                      {/* Top row */}
-                      <div className="flex items-start justify-between gap-3 mb-4">
-                        <div className="flex-1 min-w-0">
+                      {/* Top: fixed rhythm — pill row + title; outcome top-right aligned to pill */}
+                      <div className="flex items-start justify-between gap-4 mb-5 shrink-0">
+                        <div className="min-w-0 flex-1 space-y-3 text-left">
                           <span
-                            className="inline-block text-[10px] font-mono px-2 py-0.5 rounded-full mb-2 uppercase tracking-wider"
-                            style={{ background: `${conflictColor}18`, color: conflictColor }}
+                            className="inline-block text-[11px] font-mono px-2.5 py-1 rounded-full uppercase tracking-wider leading-none"
+                            style={{ background: `${conflictColor}20`, color: conflictColor, border: `1px solid ${conflictColor}38` }}
                           >
                             {op.conflictId.replace(/-/g, ' ')}
                           </span>
-                          <h3 className="text-xl font-bold leading-tight group-hover:text-accent-blue transition-colors">
+                          <h3 className="text-lg sm:text-xl font-bold leading-snug text-text-primary group-hover:text-accent-blue transition-colors">
                             {op.name}
                           </h3>
                         </div>
                         {outcome && (
                           <span
-                            className="shrink-0 text-[10px] font-mono px-2.5 py-1 rounded-full"
-                            style={{ background: outcome.bg, color: outcome.color, border: `1px solid ${outcome.color}30` }}
+                            className="shrink-0 text-[10px] sm:text-[11px] font-mono uppercase tracking-wide px-2.5 py-1.5 rounded-full leading-tight text-center max-w-[9rem] sm:max-w-none"
+                            style={{ background: outcome.bg, color: outcome.color, border: `1px solid ${outcome.color}35` }}
                           >
                             {outcome.label}
                           </span>
                         )}
                       </div>
 
-                      <p className="text-sm text-text-secondary mb-5 line-clamp-2 leading-relaxed">{op.description}</p>
+                      <p className="text-sm sm:text-[15px] text-zinc-400 mb-6 line-clamp-3 leading-[1.75] min-h-[4.5rem] text-left">
+                        {op.description}
+                      </p>
 
-                      {/* Meta */}
-                      <div className="flex items-center gap-4 text-xs text-text-tertiary mb-5">
-                        <span className="flex items-center gap-1.5">
-                          <Calendar className="w-3 h-3" />
-                          {op.dateStart.slice(0, 7)}
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-text-tertiary mb-6 text-left">
+                        <span className="inline-flex items-center gap-2">
+                          <Calendar className="w-4 h-4 shrink-0 opacity-80" aria-hidden />
+                          <span className="font-mono tabular-nums">{op.dateStart.slice(0, 7)}</span>
                         </span>
-                        <span className="flex items-center gap-1.5">
-                          <MapPin className="w-3 h-3" />
-                          {op.location.name}
+                        <span className="inline-flex items-center gap-2 min-w-0">
+                          <MapPin className="w-4 h-4 shrink-0 opacity-80" aria-hidden />
+                          <span className="truncate">{op.location.name}</span>
                         </span>
                       </div>
 
-                      {/* Cost / drones */}
-                      <div className="grid grid-cols-3 gap-3 mb-4">
-                        <div className="bg-bg-tertiary/40 rounded-lg p-2.5 text-center">
-                          <p className="text-[9px] text-text-tertiary uppercase mb-1">Attack</p>
-                          <p className="text-xs font-mono font-bold text-accent-emerald">{formatCost(op.analysis.costAnalysis.attackCostUsd)}</p>
-                        </div>
-                        <div className="bg-bg-tertiary/40 rounded-lg p-2.5 text-center">
-                          <p className="text-[9px] text-text-tertiary uppercase mb-1">Defense</p>
-                          <p className="text-xs font-mono font-bold text-accent-red">{formatCost(op.analysis.costAnalysis.defenseCostUsd)}</p>
-                        </div>
-                        <div className="bg-bg-tertiary/40 rounded-lg p-2.5 text-center">
-                          <p className="text-[9px] text-text-tertiary uppercase mb-1">Ratio</p>
-                          <p className="text-xs font-mono font-bold">{op.analysis.costAnalysis.ratio}</p>
-                        </div>
+                      <div className="grid grid-cols-3 gap-3 sm:gap-3.5 mb-5 shrink-0">
+                        {([
+                          { k: 'attack', label: 'Attack', val: formatCost(op.analysis.costAnalysis.attackCostUsd), cls: 'text-accent-emerald' },
+                          { k: 'defense', label: 'Defense', val: formatCost(op.analysis.costAnalysis.defenseCostUsd), cls: 'text-accent-red' },
+                          { k: 'ratio', label: 'Ratio', val: op.analysis.costAnalysis.ratio, cls: 'text-text-primary' },
+                        ] as const).map(cell => (
+                          <div
+                            key={cell.k}
+                            className="bg-bg-tertiary/50 rounded-xl px-2 py-3 sm:py-3.5 text-center border border-white/[0.05]"
+                          >
+                            <p className="text-[9px] sm:text-[10px] text-text-tertiary uppercase tracking-wider mb-1.5 font-medium">
+                              {cell.label}
+                            </p>
+                            <p className={`text-xs sm:text-sm font-mono font-bold tabular-nums leading-tight ${cell.cls}`}>
+                              {cell.val}
+                            </p>
+                          </div>
+                        ))}
                       </div>
 
-                      {/* Footer */}
-                      <div className="flex items-center justify-between pt-4 border-t border-border-subtle">
-                        <div className="flex items-center gap-1.5">
-                          <Target className="w-3 h-3 text-text-tertiary" />
-                          <span className="text-xs text-text-tertiary">{op.dronesEmployed.length} drone type{op.dronesEmployed.length !== 1 ? 's' : ''}</span>
+                      <div className="flex items-center justify-between gap-3 pt-6 mt-auto border-t border-border-subtle text-left">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Target className="w-4 h-4 shrink-0 text-text-tertiary opacity-80" aria-hidden />
+                          <span className="text-xs sm:text-sm text-text-tertiary truncate">
+                            {op.dronesEmployed.length} drone type{op.dronesEmployed.length !== 1 ? 's' : ''}
+                          </span>
                         </div>
-                        <span className="text-xs text-accent-blue flex items-center gap-1 group-hover:gap-2 transition-all">
-                          Full Analysis <ChevronRight className="w-3 h-3" />
+                        <span className="text-xs sm:text-sm font-medium text-accent-blue inline-flex items-center gap-1 shrink-0 group-hover:gap-2 transition-all">
+                          Full Analysis <ChevronRight className="w-4 h-4" aria-hidden />
                         </span>
                       </div>
                     </div>

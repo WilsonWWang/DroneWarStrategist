@@ -35,11 +35,20 @@ export default function Header() {
         paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between"
-        style={{ minHeight: 64, height: 64, paddingLeft: 'max(16px, env(safe-area-inset-left))', paddingRight: 'max(16px, env(safe-area-inset-right))' }}
+      <div
+        className="max-w-[1600px] mx-auto flex items-center justify-between gap-4 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-x-6 lg:gap-x-10 xl:gap-x-14 2xl:gap-x-20"
+        style={{
+          minHeight: 64,
+          paddingLeft: 'max(16px, env(safe-area-inset-left))',
+          paddingRight: 'max(16px, env(safe-area-inset-right))',
+          paddingTop: 10,
+          paddingBottom: 10,
+        }}
       >
-        {/* Logo - left */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0 mr-4 md:mr-6 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080810]">
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 shrink-0 justify-self-start rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080810]"
+        >
           <svg viewBox="0 0 28 28" fill="none" className="w-7 h-7 shrink-0" aria-hidden>
             <circle cx="14" cy="14" r="3.5" fill="#4a90f5" />
             <rect x="3" y="12" width="22" height="4" rx="2" fill="#4a90f5" opacity="0.7" />
@@ -54,8 +63,10 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop nav - center */}
-        <nav className="hidden md:flex items-center gap-1 flex-1 justify-center" aria-label="Main">
+        <nav
+          className="hidden md:flex items-center justify-center justify-self-center flex-wrap gap-x-5 gap-y-2 lg:gap-x-7 xl:gap-x-9 2xl:gap-x-11 min-w-0 px-2 lg:px-4"
+          aria-label="Main"
+        >
           {navLinks.map(link => {
             const active = location.pathname === link.path ||
               (link.path !== '/' && location.pathname.startsWith(link.path))
@@ -63,7 +74,7 @@ export default function Header() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-colors whitespace-nowrap min-h-[44px] flex items-center ${
+                className={`relative px-5 py-2.5 lg:px-6 xl:px-7 rounded-xl text-[14px] lg:text-[15px] font-semibold transition-colors whitespace-nowrap min-h-[44px] flex items-center ${
                   active ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
@@ -85,15 +96,14 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3 shrink-0 ml-4 md:ml-6">
-          <span className="hidden lg:inline text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-400 border-2 border-zinc-600/80 rounded-lg px-3 py-1.5 whitespace-nowrap font-semibold">
+        <div className="flex items-center justify-end gap-3 shrink-0 justify-self-end">
+          <span className="hidden xl:inline text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-400 border-2 border-zinc-600/80 rounded-lg px-3 py-1.5 whitespace-nowrap font-semibold">
             UNCLASSIFIED
           </span>
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center -mr-1 rounded-xl text-zinc-300 hover:text-white hover:bg-white/8 transition-colors"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-zinc-300 hover:text-white hover:bg-white/8 transition-colors"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
@@ -113,7 +123,7 @@ export default function Header() {
             className="md:hidden overflow-hidden border-t border-zinc-800"
             style={{ background: 'rgba(8,8,16,0.98)' }}
           >
-            <nav className="flex flex-col p-3 gap-1"
+            <nav className="flex flex-col p-3 gap-2"
               style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}
               aria-label="Mobile main"
             >

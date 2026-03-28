@@ -103,8 +103,8 @@ function Section({ icon: Icon, title, children, delay = 0 }: {
 }) {
   return (
     <AnimatedSection delay={delay}>
-      <div className="rounded-2xl p-5 sm:p-6" style={{ background: 'rgba(14,14,26,0.5)', border: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="flex items-center gap-2.5 mb-4">
+      <div className="rounded-2xl p-5 sm:p-6 md:p-7" style={{ background: 'rgba(14,14,26,0.55)', border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="flex items-center gap-2.5 mb-5">
           <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: 'rgba(74,144,245,0.1)', border: '1px solid rgba(74,144,245,0.2)' }}>
             <Icon className="w-4 h-4 text-accent-blue" />
           </div>
@@ -138,78 +138,94 @@ export default function OperationDetailPage() {
   const defensePct = (op.analysis.costAnalysis.defenseCostUsd / maxCost) * 100
 
   return (
-    <div className="min-h-screen" style={{ paddingTop: 'calc(64px + env(safe-area-inset-top, 0px))' }}>
-      {/* Hero banner with map */}
-      <div className="relative w-full" style={{ height: 'clamp(200px, 35vh, 360px)' }}>
-        <OperationMap lng={op.location.coordinates[0]} lat={op.location.coordinates[1]} />
-        {/* Gradient overlay at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg-primary to-transparent pointer-events-none" />
-        {/* Back button */}
-        <div className="absolute top-4 left-4 z-10" style={{ left: 'max(16px, env(safe-area-inset-left))' }}>
-          <Link
-            to="/operations"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm text-zinc-300 hover:text-white transition-colors min-h-[44px]"
-            style={{ background: 'rgba(8,8,16,0.8)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.1)' }}
-          >
-            <ArrowLeft className="w-4 h-4" /> Operations
-          </Link>
-        </div>
-      </div>
+    <div
+      className="min-h-screen bg-bg-primary"
+      style={{
+        paddingTop: 'calc(64px + env(safe-area-inset-top, 0px))',
+        paddingLeft: 'max(0px, env(safe-area-inset-left))',
+        paddingRight: 'max(0px, env(safe-area-inset-right))',
+      }}
+    >
+      {/* Single centered column — same width as map + body so the page reads as one platform-aligned stack */}
+      <div className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 pt-5 sm:pt-8">
+        <Link
+          to="/operations"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white transition-colors min-h-[44px] mb-6 sm:mb-8"
+          style={{ background: 'rgba(14,14,26,0.9)', border: '1px solid rgba(255,255,255,0.08)' }}
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden />
+          All operations
+        </Link>
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto" style={{ paddingLeft: 'max(20px, env(safe-area-inset-left))', paddingRight: 'max(20px, env(safe-area-inset-right))' }}>
-        {/* Operation header */}
+        {/* Map card — constrained to column, not full-bleed (avoids empty “right half” vs narrow text) */}
         <AnimatedSection>
-          <div className="mb-8 -mt-12 relative z-10">
-            {/* Badges */}
-            <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div
+            className="relative w-full rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_24px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.04]"
+            style={{ height: 'clamp(220px, 34vh, 380px)' }}
+          >
+            <OperationMap lng={op.location.coordinates[0]} lat={op.location.coordinates[1]} />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg-primary via-bg-primary/70 to-transparent pointer-events-none" />
+          </div>
+        </AnimatedSection>
+
+        {/* Operation header — centered for balance with the map card */}
+        <AnimatedSection delay={0.04}>
+          <header className="text-center mt-10 sm:mt-12 md:mt-14 mb-10 sm:mb-12 space-y-5">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
               <span
-                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full"
-                style={{ background: `${conflictColor}18`, color: conflictColor, border: `1px solid ${conflictColor}30` }}
+                className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded-full"
+                style={{ background: `${conflictColor}18`, color: conflictColor, border: `1px solid ${conflictColor}35` }}
               >
                 {op.conflictId.replace(/-/g, ' ')}
               </span>
               {outcome && (
                 <span
-                  className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full flex items-center gap-1.5"
-                  style={{ background: `${outcome.color}15`, color: outcome.color, border: `1px solid ${outcome.color}30` }}
+                  className="text-[10px] sm:text-[11px] font-mono uppercase px-3 py-1.5 rounded-full inline-flex items-center gap-2"
+                  style={{ background: `${outcome.color}15`, color: outcome.color, border: `1px solid ${outcome.color}35` }}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: outcome.color }} />
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: outcome.color }} />
                   {outcome.label}
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-4">{op.name}</h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15] text-white max-w-4xl mx-auto tracking-tight px-1">
+              {op.name}
+            </h1>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-400">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 shrink-0" />
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm sm:text-base text-zinc-400">
+              <span className="inline-flex items-center justify-center gap-2">
+                <Calendar className="w-4 h-4 shrink-0 text-zinc-500" aria-hidden />
                 {op.dateStart}{op.dateEnd ? ` → ${op.dateEnd}` : ''}
               </span>
-              <span className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 shrink-0" />
+              <span className="inline-flex items-center justify-center gap-2">
+                <MapPin className="w-4 h-4 shrink-0 text-zinc-500" aria-hidden />
                 {op.location.name}
               </span>
             </div>
 
-            {/* Terrain tags */}
-            <div className="flex flex-wrap gap-1.5 mt-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               {op.location.terrainTypes.map(t => (
-                <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded bg-bg-tertiary/60 text-zinc-500 capitalize">{t}</span>
+                <span key={t} className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-bg-tertiary/70 text-zinc-500 border border-white/[0.06] capitalize">
+                  {t}
+                </span>
               ))}
             </div>
-          </div>
+          </header>
         </AnimatedSection>
 
-        {/* Description */}
-        <AnimatedSection delay={0.05}>
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed mb-10">{op.description}</p>
+        {/* Description — centered, comfortable measure */}
+        <AnimatedSection delay={0.06}>
+          <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed text-center max-w-3xl mx-auto mb-12 sm:mb-14 md:mb-16">
+            {op.description}
+          </p>
         </AnimatedSection>
+
+        <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6 md:space-y-8 w-full">
 
         {/* Cost Analysis - prominent card */}
         <Section icon={DollarSign} title="Cost Analysis" delay={0.1}>
-          <p className="text-sm text-zinc-400 mb-5 leading-relaxed">{op.analysis.costAnalysis.description}</p>
+          <p className="text-sm sm:text-base text-zinc-400 mb-6 leading-relaxed">{op.analysis.costAnalysis.description}</p>
           <div className="space-y-3 mb-4">
             <div>
               <div className="flex justify-between text-xs mb-1.5">
@@ -251,17 +267,17 @@ export default function OperationDetailPage() {
         </Section>
 
         {/* Two-column grid for Strategic / Tactical */}
-        <div className="grid sm:grid-cols-2 gap-4 mt-4">
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
           <Section icon={Target} title="Strategic Significance" delay={0.15}>
-            <p className="text-sm text-zinc-400 leading-relaxed">{op.analysis.strategicSignificance}</p>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">{op.analysis.strategicSignificance}</p>
           </Section>
           <Section icon={Zap} title="Tactical Innovation" delay={0.2}>
-            <p className="text-sm text-zinc-400 leading-relaxed">{op.analysis.tacticalInnovation}</p>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">{op.analysis.tacticalInnovation}</p>
           </Section>
         </div>
 
         {/* Drones Employed */}
-        <div className="mt-4">
+        <div>
           <Section icon={Shield} title="Drones Employed" delay={0.25}>
             <div className="space-y-3">
               {op.dronesEmployed.map(d => {
@@ -281,21 +297,21 @@ export default function OperationDetailPage() {
         </div>
 
         {/* Terrain & Weather */}
-        <div className="mt-4">
+        <div>
           <Section icon={CloudRain} title="Terrain & Weather" delay={0.3}>
-            <p className="text-sm text-zinc-400 leading-relaxed mb-3">{op.analysis.terrainAdvantage}</p>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-3">{op.analysis.terrainAdvantage}</p>
             {op.analysis.weatherNotes && (
-              <p className="text-sm text-zinc-500 leading-relaxed italic">{op.analysis.weatherNotes}</p>
+              <p className="text-sm sm:text-base text-zinc-500 leading-relaxed italic">{op.analysis.weatherNotes}</p>
             )}
           </Section>
         </div>
 
         {/* Lessons Learned */}
-        <div className="mt-4">
+        <div>
           <Section icon={BookOpen} title="Lessons Learned" delay={0.35}>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3 sm:space-y-3.5">
               {op.analysis.lessonsLearned.map((lesson, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-zinc-400">
+                <li key={i} className="flex items-start gap-3 text-sm sm:text-base text-zinc-400">
                   <span className="font-mono text-accent-blue shrink-0 mt-0.5 text-xs w-5 text-right">{String(i + 1).padStart(2, '0')}</span>
                   <span className="leading-relaxed">{lesson}</span>
                 </li>
@@ -305,7 +321,7 @@ export default function OperationDetailPage() {
         </div>
 
         {/* Sources */}
-        <div className="mt-4 mb-16">
+        <div className="pb-4">
           <Section icon={ExternalLink} title="Sources" delay={0.4}>
             <div className="space-y-2">
               {op.sources.map((src, i) => (
@@ -322,6 +338,7 @@ export default function OperationDetailPage() {
               ))}
             </div>
           </Section>
+        </div>
         </div>
       </div>
     </div>

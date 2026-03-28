@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { Link } from 'react-router-dom'
@@ -31,6 +31,42 @@ const CONFLICT_LABELS: Record<string, string> = {
   'red-sea-2024': 'Red Sea 2024',
 }
 
+const OPS_SOURCE_ID = 'operations'
+const OPS_LAYER_HALO = 'operations-halo'
+const OPS_LAYER_CORE = 'operations-core'
+
+/** MapLibre `match` paint for conflict → fill color */
+const CONFLICT_MATCH: (string | string[])[] = [
+  'match',
+  ['get', 'conflictId'],
+  'russia-ukraine',
+  '#4a90f5',
+  'nagorno-karabakh-2020',
+  '#f5a623',
+  'us-war-on-terror',
+  '#10d98c',
+  'red-sea-2024',
+  '#f54a4a',
+  '#9090b8',
+]
+
+/** Stroke = outcome accent */
+const OUTCOME_MATCH: (string | string[])[] = [
+  'match',
+  ['get', 'outcome'],
+  'decisive_victory',
+  '#10d98c',
+  'tactical_success',
+  '#4a90f5',
+  'ongoing',
+  '#f5a623',
+  'pyrrhic_victory',
+  '#f54a4a',
+  'stalemate',
+  '#9090b8',
+  '#9090b8',
+]
+
 function formatCost(n: number) {
   if (n >= 1_000_000_000) return `$${(n / 1_000_000_000).toFixed(1)}B`
   if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(0)}M`
@@ -41,16 +77,16 @@ function formatCost(n: number) {
 export default function MapPage() {
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<maplibregl.Map | null>(null)
-  const markersRef = useRef<maplibregl.Marker[]>([])
   const [selectedOp, setSelectedOp] = useState<Operation | null>(null)
   const [mapReady, setMapReady] = useState(false)
   const [mapError, setMapError] = useState<string | null>(null)
   const [activeConflict, setActiveConflict] = useState('all')
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
-  const filteredOps = activeConflict === 'all'
-    ? operations
-    : operations.filter(op => op.conflictId === activeConflict)
+  const filteredOps = useMemo(
+    () => (activeConflict === 'all' ? operations : operations.filter(op => op.conflictId === activeConflict)),
+    [activeConflict],
+  )
 
   // Initialize map
   useEffect(() => {
@@ -98,6 +134,57 @@ export default function MapPage() {
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
 
       m.on('load', () => {
+        const emptyFc: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] }
+        m.addSource(OPS_SOURCE_ID, { type: 'geojson', data: emptyFc, promoteId: 'id' })
+
+        m.addLayer({
+          id: OPS_LAYER_HALO,
+          type: 'circle',
+          source: OPS_SOURCE_ID,
+          paint: {
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 10, 4, 14, 7, 22],
+            'circle-color': CONFLICT_MATCH as maplibregl.ExpressionSpecification,
+            'circle-opacity': 0.28,
+            'circle-blur': 0.35,
+          },
+        })
+        m.addLayer({
+          id: OPS_LAYER_CORE,
+          type: 'circle',
+          source: OPS_SOURCE_ID,
+          paint: {
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4, 4, 6, 7, 9],
+            'circle-color': CONFLICT_MATCH as maplibregl.ExpressionSpecification,
+            'circle-opacity': 0.92,
+            'circle-stroke-width': 2,
+            'circle-stroke-color': OUTCOME_MATCH as maplibregl.ExpressionSpecification,
+          },
+        })
+
+        const opLayers = [OPS_LAYER_CORE, OPS_LAYER_HALO]
+
+        const pickOpFeature = (e: maplibregl.MapMouseEvent) => {
+          const feats = m.queryRenderedFeatures(e.point, { layers: opLayers })
+          const f = feats[0]
+          if (!f?.geometry || f.geometry.type !== 'Point') return null
+          return f
+        }
+
+        m.on('click', (e: maplibregl.MapMouseEvent) => {
+          const f = pickOpFeature(e)
+          if (!f || f.geometry.type !== 'Point') return
+          const id = f.properties?.id as string | undefined
+          const op = operations.find(o => o.id === id)
+          if (!op) return
+          const coords = f.geometry.coordinates as [number, number]
+          setSelectedOp(op)
+          m.flyTo({ center: coords, zoom: 6.5, duration: 1200 })
+        })
+
+        m.on('mousemove', (e: maplibregl.MapMouseEvent) => {
+          m.getCanvas().style.cursor = pickOpFeature(e) ? 'pointer' : ''
+        })
+
         setMapReady(true)
         m.resize()
       })
@@ -114,8 +201,6 @@ export default function MapPage() {
 
       return () => {
         timers.forEach(clearTimeout)
-        markersRef.current.forEach(mk => mk.remove())
-        markersRef.current = []
         m.remove()
         map.current = null
       }
@@ -125,38 +210,42 @@ export default function MapPage() {
     }
   }, [])
 
-  // Update markers
+  // GeoJSON circles use the same projection as the map (no DOM offset vs canvas).
   useEffect(() => {
     if (!mapReady || !map.current) return
+    const src = map.current.getSource(OPS_SOURCE_ID) as maplibregl.GeoJSONSource | undefined
+    if (!src) return
 
-    markersRef.current.forEach(m => m.remove())
-    markersRef.current = []
+    const features: GeoJSON.Feature[] = filteredOps.map(op => ({
+      type: 'Feature',
+      id: op.id,
+      geometry: {
+        type: 'Point',
+        coordinates: [op.location.coordinates[0], op.location.coordinates[1]] as [number, number],
+      },
+      properties: {
+        id: op.id,
+        conflictId: op.conflictId,
+        outcome: op.outcome,
+      },
+    }))
 
-    filteredOps.forEach(op => {
-      const [lng, lat] = op.location.coordinates
-      const color = CONFLICT_COLORS[op.conflictId] ?? '#9090b8'
-      const outcomeColor = OUTCOME_COLORS[op.outcome] ?? '#9090b8'
-
-      const el = document.createElement('button')
-      el.setAttribute('aria-label', op.name)
-      el.style.cssText = 'width:32px;height:32px;position:relative;cursor:pointer;background:none;border:none;padding:0;outline:none;'
-      el.innerHTML = `
-        <div style="width:32px;height:32px;border-radius:50%;border:2px solid ${color};background:rgba(8,8,16,0.85);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px ${color}44;transition:transform 0.2s,box-shadow 0.2s;backdrop-filter:blur(8px);">
-          <div style="width:8px;height:8px;border-radius:50%;background:${color};"></div>
-        </div>
-        <div style="position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:${outcomeColor};border:2px solid #080810;"></div>
-      `
-      el.onmouseenter = () => { const d = el.firstElementChild as HTMLElement; if(d){d.style.transform='scale(1.25)';d.style.boxShadow=`0 0 20px ${color}88`} }
-      el.onmouseleave = () => { const d = el.firstElementChild as HTMLElement; if(d){d.style.transform='scale(1)';d.style.boxShadow=`0 0 12px ${color}44`} }
-      el.onclick = () => {
-        setSelectedOp(op)
-        map.current?.flyTo({ center: [lng, lat], zoom: 6.5, duration: 1200 })
-      }
-
-      const marker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map.current!)
-      markersRef.current.push(marker)
-    })
+    src.setData({ type: 'FeatureCollection', features })
   }, [mapReady, filteredOps])
+
+  // Sidebar animates width (0.3s); resize map so canvas size and projection match the container.
+  useEffect(() => {
+    if (!map.current) return
+    const m = map.current
+    const t0 = requestAnimationFrame(() => m.resize())
+    const t1 = setTimeout(() => m.resize(), 50)
+    const t2 = setTimeout(() => m.resize(), 320)
+    return () => {
+      cancelAnimationFrame(t0)
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
+  }, [sidebarOpen])
 
   const flyToOp = useCallback((op: Operation) => {
     setSelectedOp(op)
