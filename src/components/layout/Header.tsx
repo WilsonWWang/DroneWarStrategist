@@ -36,8 +36,11 @@ export default function Header() {
       }}
     >
       <div
-        className="max-w-[1600px] mx-auto flex items-center justify-between gap-4 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-x-6 lg:gap-x-10 xl:gap-x-14 2xl:gap-x-20"
+        className="flex items-center justify-between gap-4 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:gap-x-6 lg:gap-x-10 xl:gap-x-14 2xl:gap-x-20"
         style={{
+          maxWidth: 1600,
+          marginLeft: 'auto',
+          marginRight: 'auto',
           minHeight: 64,
           paddingLeft: 'max(16px, env(safe-area-inset-left))',
           paddingRight: 'max(16px, env(safe-area-inset-right))',

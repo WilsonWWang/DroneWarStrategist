@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 export default function Footer() {
   return (
     <footer className="border-t border-border-subtle" style={{ background: 'rgba(8,8,16,0.95)' }}>
-      <div className="max-w-7xl mx-auto px-6 py-20 md:py-24">
+      <div style={{ maxWidth: 1200, marginLeft: 'auto', marginRight: 'auto', paddingLeft: 'clamp(24px, 4vw, 64px)', paddingRight: 'clamp(24px, 4vw, 64px)', paddingTop: 80, paddingBottom: 80 }}>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-14 lg:gap-16 mb-16 md:mb-20">
           {/* Brand */}
           <div className="md:col-span-1">

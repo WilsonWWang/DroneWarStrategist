@@ -185,7 +185,7 @@ export default function Landing() {
           ))}
         </div>
 
-        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="relative z-10 text-center max-w-5xl mx-auto px-6">
+        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="relative z-10 text-center px-6" style={{ maxWidth: 960, marginLeft: 'auto', marginRight: 'auto' }}>
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -267,7 +267,7 @@ export default function Landing() {
       <section className="py-20 md:py-24 border-y border-border-subtle relative overflow-hidden">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine" />
-        <div className="relative max-w-6xl mx-auto px-6">
+        <div className="relative px-6" style={{ maxWidth: 1152, marginLeft: 'auto', marginRight: 'auto' }}>
           <AnimatedSection>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-14 xl:gap-20">
               <div className="text-center">
@@ -300,7 +300,7 @@ export default function Landing() {
         <div className="absolute right-0 top-0 w-96 h-96 rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,74,74,0.06) 0%, transparent 70%)' }} />
         <div className="absolute left-0 bottom-0 w-80 h-80 rounded-full" style={{ background: 'radial-gradient(circle, rgba(16,217,140,0.05) 0%, transparent 70%)' }} />
 
-        <div className="relative max-w-6xl mx-auto px-6">
+        <div className="relative px-6" style={{ maxWidth: 1152, marginLeft: 'auto', marginRight: 'auto' }}>
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <AnimatedSection direction="right">
               <p className="tac-label mb-4">The Economics of Modern War</p>
@@ -358,7 +358,7 @@ export default function Landing() {
       <section className="py-32 md:py-40 relative">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine opacity-60" />
-        <div className="relative max-w-7xl mx-auto px-6">
+        <div className="relative px-6" style={{ maxWidth: 1200, marginLeft: 'auto', marginRight: 'auto' }}>
           <AnimatedSection className="text-center mb-20 md:mb-28">
             <p className="tac-label tac-label--centered mb-5 md:mb-6">Combat Record</p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
@@ -427,7 +427,7 @@ export default function Landing() {
       <section className="py-32 md:py-40 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-40" />
         <div className="relative">
-          <div className="max-w-7xl mx-auto px-6">
+          <div className="px-6" style={{ maxWidth: 1200, marginLeft: 'auto', marginRight: 'auto' }}>
             <AnimatedSection className="text-center mb-20 md:mb-24">
               <p className="tac-label tac-label--centered mb-5 md:mb-6">Systems Database</p>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
@@ -512,7 +512,7 @@ export default function Landing() {
       <section className="py-32 md:py-40 relative">
         <div className="absolute inset-0 bg-bg-secondary" />
         <div className="absolute inset-0 bg-grid-fine opacity-50" />
-        <div className="relative max-w-7xl mx-auto px-6">
+        <div className="relative px-6" style={{ maxWidth: 1200, marginLeft: 'auto', marginRight: 'auto' }}>
           <AnimatedSection className="text-center mb-20 md:mb-28">
             <p className="tac-label tac-label--centered mb-5 md:mb-6">Intelligence Analysis</p>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-7 tracking-tight leading-[1.12] max-w-4xl mx-auto">
@@ -568,7 +568,7 @@ export default function Landing() {
       <section className="py-36 md:py-44 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-30" />
         <div className="absolute inset-0 bg-radial-glow-center" />
-        <div className="relative w-full max-w-3xl mx-auto px-6 sm:px-8 text-center">
+        <div className="relative w-full px-6 sm:px-8 text-center" style={{ maxWidth: 768, marginLeft: 'auto', marginRight: 'auto' }}>
           <AnimatedSection>
             <div className="glass-card p-10 md:p-16 w-full">
               <div className="w-12 h-12 rounded-2xl bg-accent-blue/15 border border-accent-blue/30 flex items-center justify-center mx-auto mb-8">
