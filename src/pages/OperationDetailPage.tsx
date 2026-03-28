@@ -91,7 +91,7 @@ function OperationMap({ lng, lat }: { lng: number; lat: number }) {
     `
     el.appendChild(ring)
 
-    return () => { mapRef.current?.remove(); mapRef.current = null }
+    return () => { observer.disconnect(); mapRef.current?.remove(); mapRef.current = null }
   }, [lng, lat])
 
   return <div ref={containerRef} className="w-full h-full" />
@@ -221,7 +221,7 @@ export default function OperationDetailPage() {
           </p>
         </AnimatedSection>
 
-        <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6 md:space-y-8 w-full">
+        <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 md:space-y-10 lg:space-y-12 w-full">
 
         {/* Cost Analysis - prominent card */}
         <Section icon={DollarSign} title="Cost Analysis" delay={0.1}>

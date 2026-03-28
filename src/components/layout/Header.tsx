@@ -74,6 +74,7 @@ export default function Header() {
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={active ? 'page' : undefined}
                 className={`relative px-5 py-2.5 lg:px-6 xl:px-7 rounded-xl text-[14px] lg:text-[15px] font-semibold transition-colors whitespace-nowrap min-h-[44px] flex items-center ${
                   active ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                 }`}

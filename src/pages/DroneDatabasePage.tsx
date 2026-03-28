@@ -155,7 +155,7 @@ export default function DroneDatabasePage() {
         </AnimatedSection>
 
         <AnimatePresence mode="popLayout">
-          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8 lg:gap-10">
+          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8 lg:gap-10 xl:gap-12">
             {filtered.map((drone, i) => {
               const cfg = TYPE_CONFIG[drone.type] ?? { bg: 'rgba(255,255,255,0.06)', text: '#9090b8', border: 'rgba(255,255,255,0.1)' }
               const flag = COUNTRY_FLAGS[drone.countryOfOrigin] ?? '🌍'

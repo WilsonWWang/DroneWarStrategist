@@ -9,7 +9,7 @@
   --color-border-subtle: rgba(255, 255, 255, 0.06);
   --color-border-medium: rgba(255, 255, 255, 0.12);
   --color-text-primary: #f0f0ff;
-  --color-text-secondary: #9090b8;
+  --color-text-secondary: #a0a0c0;
   --color-text-tertiary: #5a5a80;
   --color-accent-blue: #4a90f5;
   --color-accent-cyan: #06c8e8;
@@ -438,4 +438,41 @@ body {
   outline: 2px solid #4a90f5;
   outline-offset: 2px;
   border-radius: 50%;
+}
+
+/* ─── Global focus-visible ring ──────────────────── */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(74, 144, 245, 0.7);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ─── Desktop spacing helpers ────────────────────── */
+@media (min-width: 1280px) {
+  .glass-card {
+    border-radius: 20px;
+  }
+}
+
+/* ─── Wider section spacing on large screens ─────── */
+@media (min-width: 1024px) {
+  .section-gap {
+    gap: 3rem;
+  }
+}
+@media (min-width: 1440px) {
+  .section-gap {
+    gap: 3.5rem;
+  }
+}
+
+/* ─── Improved secondary text contrast ───────────── */
+/* Bump #9090b8 → #a0a0c8 for WCAG AA on #080810 */
+.text-contrast-safe {
+  color: #a8a8cc;
 }

@@ -269,7 +269,7 @@ export default function Landing() {
         <div className="absolute inset-0 bg-grid-fine" />
         <div className="relative max-w-6xl mx-auto px-6">
           <AnimatedSection>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-14 xl:gap-20">
               <div className="text-center">
                 <StatCounter end={10} suffix="+" className="text-4xl md:text-5xl font-bold font-mono text-text-primary" />
                 <p className="mt-3 text-base text-text-secondary uppercase tracking-wider font-medium">Operations Analyzed</p>
@@ -321,7 +321,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection direction="left" delay={0.15}>
-              <div className="space-y-5">
+              <div className="space-y-6 lg:space-y-8">
                 {[
                   { label: 'FPV Drone', cost: 500, max: 750_000_000, color: '#10d98c' },
                   { label: 'Shahed-136 Kamikaze', cost: 20_000, max: 750_000_000, color: '#4a90f5' },
@@ -369,7 +369,7 @@ export default function Landing() {
             </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-10 xl:gap-12">
             {featuredOps.map((op, i) => {
               const conflictColor = CONFLICT_COLORS[op.conflictId] ?? '#9090b8'
               const outcomeColor = OUTCOME_COLORS[op.outcome] ?? '#9090b8'
@@ -523,7 +523,7 @@ export default function Landing() {
             </p>
           </AnimatedSection>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-9">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-9 xl:gap-10">
             {featuredLessons.map((lesson, i) => {
               const Icon = CATEGORY_ICONS[lesson.category] ?? Shield
               const importanceColor =

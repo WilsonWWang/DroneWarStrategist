@@ -122,7 +122,7 @@ export default function OperationsPage() {
 
         {/* Operations grid — aligned with container edges */}
         <AnimatePresence mode="popLayout">
-          <motion.div layout className="grid md:grid-cols-2 gap-7 md:gap-8 lg:gap-11">
+          <motion.div layout className="grid md:grid-cols-2 gap-7 md:gap-8 lg:gap-10 xl:gap-12">
             {filtered.map((op, i) => {
               const outcome = OUTCOME_CONFIG[op.outcome]
               const conflictColor = CONFLICT_COLORS[op.conflictId] ?? '#9090b8'

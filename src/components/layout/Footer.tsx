@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border-subtle" style={{ background: 'rgba(8,8,16,0.95)' }}>
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-14 mb-16 md:mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-14 lg:gap-16 mb-16 md:mb-20">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2.5 mb-4">
