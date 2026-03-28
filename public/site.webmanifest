@@ -1,0 +1,19 @@
+{
+  "name": "DroneWar Strategist",
+  "short_name": "DroneWar",
+  "description": "Drone warfare analysis, theater map, and strategic OSINT.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080810",
+  "theme_color": "#080810",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
