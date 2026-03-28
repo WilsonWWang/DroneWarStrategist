@@ -147,7 +147,7 @@ export default function OperationDetailPage() {
       }}
     >
       {/* Single centered column — same width as map + body so the page reads as one platform-aligned stack */}
-      <div className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 pt-5 sm:pt-8">
+      <div className="w-full max-w-[1000px] mx-auto px-6 sm:px-8 md:px-10 lg:px-14 pb-20 sm:pb-24 pt-5 sm:pt-8">
         <Link
           to="/operations"
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white transition-colors min-h-[44px] mb-6 sm:mb-8"

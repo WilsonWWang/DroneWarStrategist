@@ -52,11 +52,9 @@ export default function OperationsPage() {
       style={{
         paddingTop: 'calc(64px + 1.75rem)',
         paddingBottom: '4.5rem',
-        paddingLeft: 'max(1rem, env(safe-area-inset-left))',
-        paddingRight: 'max(1rem, env(safe-area-inset-right))',
       }}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1200px] mx-auto px-6 sm:px-8 md:px-10 lg:px-14 xl:px-16">
         {/* Header + filters: flex + explicit text-center so hero never reads as left-aligned */}
         <AnimatedSection className="w-full">
           <div
